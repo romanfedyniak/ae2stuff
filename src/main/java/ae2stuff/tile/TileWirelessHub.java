@@ -62,9 +62,10 @@ public final class TileWirelessHub extends TileWirelessBase {
         this.clientTargets = targets;
     }
 
+    /** One that was not loaded when the hub was unlinked, or its place taken by a new one, still points here. */
     @Override
     public boolean acceptsLinkFrom(final BlockPos connector) {
-        return true;
+        return this.connectors.contains(connector);
     }
 
     @Override
