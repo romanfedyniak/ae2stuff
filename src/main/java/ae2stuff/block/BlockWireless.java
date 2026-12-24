@@ -48,6 +48,7 @@ import appeng.core.AEConfig;
 import appeng.core.CreativeTab;
 import appeng.core.features.AEFeature;
 import appeng.core.localization.GuiText;
+import appeng.items.tools.powered.ToolColorApplicator;
 import appeng.util.Platform;
 
 /**
@@ -113,9 +114,21 @@ public final class BlockWireless extends AEBaseTileBlock {
     @Override
     public boolean onActivated(final World world, final BlockPos pos, final EntityPlayer player, final EnumHand hand,
             final @Nullable ItemStack heldItem, final EnumFacing side, final float hitX, final float hitY, final float hitZ) {
-        final AEColor dye = heldItem == null ? null : dyeColorOf(heldItem);
         final TileWirelessBase tile = this.getTileEntity(world, pos);
-        if (dye == null || tile == null) {
+        if (heldItem == null || tile == null) {
+            return false;
+        }
+        if (heldItem.getItem() instanceof ToolColorApplicator) {
+            // The applicator does not say who paints, so whoever may not is stopped before it gets its turn; the colour
+            // is sent again because the client has already shown the new one
+            if (tile.canBeChangedBy(player)) {
+                return false;
+            }
+            tile.markForUpdate();
+            return true;
+        }
+        final AEColor dye = dyeColorOf(heldItem);
+        if (dye == null) {
             return false;
         }
 

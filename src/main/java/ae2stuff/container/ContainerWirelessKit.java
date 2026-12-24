@@ -228,9 +228,21 @@ public final class ContainerWirelessKit extends AEBaseContainer {
         this.send(true);
     }
 
+    /** Whether the window was given this device; a request for any other one was not made in it. */
+    private boolean isShown(final BlockPos pos) {
+        if (this.lastSent != null) {
+            for (final KitManagerData.Device device : this.lastSent.devices) {
+                if (device.pos.equals(pos)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     private void renameDevice(final BlockPos pos, final String name) {
         final EntityPlayer player = this.player();
-        final TileWirelessBase tile = this.resolve(pos);
+        final TileWirelessBase tile = this.isShown(pos) ? this.resolve(pos) : null;
         if (tile == null) {
             return;
         }

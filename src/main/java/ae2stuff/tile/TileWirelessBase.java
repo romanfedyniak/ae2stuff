@@ -203,8 +203,8 @@ public abstract class TileWirelessBase extends AENetworkTile implements IColorab
     }
 
     @Override
-    public boolean recolourBlock(final EnumFacing side, final AEColor colour, final EntityPlayer who) {
-        if (this.color == colour) {
+    public boolean recolourBlock(final EnumFacing side, final AEColor colour, @Nullable final EntityPlayer who) {
+        if (this.color == colour || who != null && !this.canBeChangedBy(who)) {
             return false;
         }
 
