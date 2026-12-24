@@ -8,6 +8,18 @@ All notable AE2 Stuff Unofficial Deconstructed changes are grouped by the versio
   Life or any other AE2 build.
 - Back up the world before installing or updating the mod.
 
+## Unreleased
+
+- **A wireless hub that was unlinked stays unlinked.** A connector whose chunk was not loaded at that moment linked itself
+  to the hub again when it loaded, and joined the two networks back together; so did one that pointed at a hub since
+  replaced by another.
+- Dyeing a wireless connector or hub, with a dye or the Color Applicator, asks the network's Security Station for the
+  right to build, as AE2UD's cables do.
+- The kit's window renames only the devices it shows.
+- A growth chamber reads the redstone signal afresh when a Redstone Card is put back in, instead of going by the signal
+  from before the card was taken out.
+- Buses and pipes at an Advanced Inscriber notice at once when "separate sides" is switched.
+
 ## 1.0.1 - 2026-10-26
 
 - **A wireless connector whose chunk unloads no longer leaves a ghost linked to its hub.** The unloaded connector
