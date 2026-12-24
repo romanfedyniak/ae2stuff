@@ -386,6 +386,10 @@ public final class TileGrowthChamber extends AENetworkPowerTile
 
     @Override
     public void onChangeInventory(final IItemHandler inv, final int slot, final InvOperation mc, final ItemStack removed, final ItemStack added) {
+        if (inv == this.upgrades && !this.isInstalled(CardTraits.REDSTONE)) {
+            // The signal is not followed without the card, so with the next one it is read afresh
+            this.lastRedstoneState = YesNo.UNDECIDED;
+        }
         this.wake();
     }
 
