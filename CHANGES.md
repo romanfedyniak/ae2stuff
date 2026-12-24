@@ -8,7 +8,7 @@ All notable AE2 Stuff Unofficial Deconstructed changes are grouped by the versio
   Life or any other AE2 build.
 - Back up the world before installing or updating the mod.
 
-## Unreleased
+## 1.0.2 - 2026-12-24
 
 - **A wireless hub that was unlinked stays unlinked.** A connector whose chunk was not loaded at that moment linked itself
   to the hub again when it loaded, and joined the two networks back together; so did one that pointed at a hub since
