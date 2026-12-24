@@ -440,6 +440,12 @@ public final class TileAdvancedInscriber extends AENetworkPowerTile
         if (settingName == Settings.INSCRIBER_INPUT_CAPACITY) {
             this.applyInputCapacity();
         }
+        // Each face now reaches other slots, so whoever holds a handler has to ask again; not while the tile is read
+        // from the save, when asking the world would load a chunk
+        if (settingName == Settings.INSCRIBER_SEPARATE_SIDES && this.world != null && !this.world.isRemote
+                && this.world.isBlockLoaded(this.pos)) {
+            this.world.notifyNeighborsOfStateChange(this.pos, this.getBlockType(), false);
+        }
         this.saveChanges();
         this.wake();
     }
